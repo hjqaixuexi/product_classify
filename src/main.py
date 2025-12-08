@@ -1,23 +1,30 @@
-# from preprocess.dataset import DatasetType, get_dataloader
-# from runner.train import train
-from runner.predict import run_predict
-
-# from runner.evaluate import run_evaluate
-
-# from preprocess.process import process_data
+from argparse import ArgumentParser
 
 if __name__ == "__main__":
-    # train_dataloader = get_dataloader(DatasetType.TRAIN)
-    # test_dataloader = get_dataloader(DatasetType.TEST)
-    # print(len(train_dataloader))
-    # print(len(test_dataloader))
+    arg_parser = ArgumentParser()
+    arg_parser.add_argument(
+        "command", choices=["train", "evaluate", "predict", "preprocess", "serve"]
+    )
+    args = arg_parser.parse_args()
+    print(args.command)
+    command = args.command
+    if command == "train":
+        from runner.train import train
 
-    # for batch in train_dataloader:
-    #     print(batch.keys())
-    #     break
+        train()
+    elif command == "predict":
+        from runner.predict import run_predict
 
-    # train()
+        run_predict()
+    elif command == "evaluate":
+        from runner.evaluate import run_evaluate
 
-    run_predict()
+        run_evaluate()
+    elif command == "preprocess":
+        from preprocess.process import process_data
 
-    # run_evaluate()
+        process_data()
+    elif command == "serve":
+        from web.app import run_app
+
+        run_app()
